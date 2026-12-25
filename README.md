@@ -32,3 +32,14 @@ Clicking a project thumbnail or title opens its dedicated projects/<project-id>/
 
 
 The home-page banner uses Michael's supplied profile photo, contact email, GitHub profile link, and the custom technical background artwork.
+
+## See website visitor counts
+
+The site is prepared for GoatCounter, a hosted privacy-aware analytics service. The tracker is inactive until you add your account’s count URL.
+
+1. Create a site at [GoatCounter](https://www.goatcounter.com/) and copy its generated count URL. The URL ends in `/count`.
+2. Open `analytics.js` and replace the empty `GOATCOUNTER_COUNT_URL` value with that URL.
+3. Publish the updated site files to GitHub Pages.
+4. Sign in to your GoatCounter dashboard to see page views and traffic sources.
+
+The same tracker is included on the home page, both project pages, and the Rectangular Beam browser app. GoatCounter’s script uses no cookies or persistent visitor IDs; see [GoatCounter features](https://www.goatcounter.com/).
