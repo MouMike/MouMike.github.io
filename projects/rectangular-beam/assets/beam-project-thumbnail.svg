@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+<title id="t">Rectangular beam analysis</title><desc id="d">A structural beam schematic above moment, shear, and torsion charts.</desc>
+<defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#0a1424"/><stop offset="1" stop-color="#132747"/></linearGradient><linearGradient id="l"><stop stop-color="#4ae5d2"/><stop offset="1" stop-color="#7187ff"/></linearGradient><pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#7191b8" stroke-opacity=".13"/></pattern></defs>
+<rect width="1200" height="675" fill="url(#b)"/><rect width="1200" height="675" fill="url(#g)"/>
+<text x="54" y="74" fill="#76e8da" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="4">STRUCTURAL ENGINEERING</text><text x="54" y="122" fill="#eef5ff" font-family="Arial,sans-serif" font-size="38" font-weight="700">RECTANGULAR BEAM ANALYSIS</text>
+<g stroke="#c3d5e9" fill="none"><path d="M150 245H1050" stroke-width="8"/><path d="M150 245l-35 50h70zm900 0-35 50h70z" fill="#173451" stroke-width="3"/></g>
+<g stroke="#ffbf69" stroke-width="4" fill="none"><path d="M350 170v62m-10-13 10 13 10-13"/><path d="M510 170v62m-10-13 10 13 10-13"/><path d="M670 170v62m-10-13 10 13 10-13"/><path d="M830 170v62m-10-13 10 13 10-13"/></g>
+<text x="365" y="158" fill="#ffcf8a" font-family="Arial,sans-serif" font-size="17">Applied loads</text>
+<g fill="#122039" stroke="#456484"><rect x="60" y="358" width="1080" height="245" rx="14"/></g>
+<g stroke="#385370" stroke-width="2"><path d="M100 425H1100M100 500H1100M100 575H1100"/><path d="M125 398V584M1100 398V584"/></g>
+<g fill="none" stroke-width="5"><path d="M125 447 C240 442 280 465 360 486 S520 535 640 521 790 470 900 457 1030 447 1100 449" stroke="#48d9cf"/><path d="M125 517H350V555H660V485H850V528H1100" stroke="#7e8bff"/><path d="M125 570H610V548H820V570H1100" stroke="#f2a75a"/></g>
+<g fill="#d5e5f6" font-family="Arial,sans-serif" font-size="15"><text x="75" y="435">M</text><text x="75" y="510">V</text><text x="75" y="580">T</text><text x="100" y="630">0 mm</text><text x="1038" y="630">L mm</text></g>
+</svg>
