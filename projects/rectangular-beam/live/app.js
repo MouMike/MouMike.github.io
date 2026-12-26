@@ -4,7 +4,7 @@
   const ctx = canvas.getContext("2d");
   const fields = Object.fromEntries([...form.querySelectorAll("[name]")].map(el => [el.name, el]));
   const message = document.querySelector("#message");
-  const state = { zoom: 1, calculated: false, samples: null };
+  const state = { zoom: 1, panX: 0, panY: 0, panEnabled: false, calculated: false, samples: null };
   const palette = { ink: "#20332a", muted: "#78877c", line: "#dce5de", blue: "#286bc0", green: "#23815c", red: "#c34c42", purple: "#7654a3" };
   const numericNames = ["depth", "width", "length", "pLoad", "pLocation", "wLoad", "torque", "tLocation", "selfWeight"];
 
@@ -83,7 +83,7 @@
   function draw() {
     const cw=canvas.clientWidth,ch=canvas.clientHeight;if(!cw||!ch)return;
     ctx.setTransform(window.devicePixelRatio||1,0,0,window.devicePixelRatio||1,0,0);ctx.clearRect(0,0,cw,ch);
-    ctx.save();ctx.translate(cw/2,ch/2);ctx.scale(state.zoom,state.zoom);ctx.translate(-cw/2,-ch/2);
+    ctx.save();ctx.translate(cw/2+state.panX,ch/2+state.panY);ctx.scale(state.zoom,state.zoom);ctx.translate(-cw/2,-ch/2);
     const v=values();ctx.fillStyle="#fff";ctx.fillRect(0,0,cw,ch);drawSection(v);const beamTop=112;drawBeam(v,beamTop);
     if(state.calculated&&state.samples){const top=beamTop+145,band=Math.max(67,(ch-top)/3);drawPlot(v,top,band,"BENDING MOMENT · kNm",state.samples.m,palette.blue);drawPlot(v,top+band,band,"SHEAR FORCE · kN",state.samples.s,palette.green);drawPlot(v,top+2*band,band,"TORSION · kNm",state.samples.t,palette.red);}
     ctx.restore();
@@ -107,7 +107,7 @@
     state.samples={m:xs.map(x=>moment(v,x)),s:xs.map(x=>shear(v,x)),t:xs.map(x=>torsion(v,x))};state.calculated=true;
     try{localStorage.setItem("rectangularBeamInput",JSON.stringify(v));}catch(_){} message.textContent="Results calculated. Current values were saved in this browser.";draw();
   });
-  document.querySelector("#reset-button").addEventListener("click",()=>{form.reset();message.textContent="Inputs cleared.";clearResults();state.zoom=1;draw();});
+  document.querySelector("#reset-button").addEventListener("click",()=>{form.reset();message.textContent="Inputs cleared.";clearResults();state.zoom=1;state.panX=0;state.panY=0;state.panEnabled=false;document.querySelector("#pan-button").setAttribute("aria-pressed","false");canvas.parentElement.classList.remove("pan-mode");draw();});
   document.querySelector("#save-button").addEventListener("click",saveTextFile);
   document.querySelector("#load-button").addEventListener("click",()=>document.querySelector("#file-input").click());
   document.querySelector("#file-input").addEventListener("change",async event=>{
@@ -118,9 +118,17 @@
   });
   document.querySelector("#zoom-in").addEventListener("click",()=>{state.zoom=Math.min(3,state.zoom*1.2);draw();});
   document.querySelector("#zoom-out").addEventListener("click",()=>{state.zoom=Math.max(.5,state.zoom/1.2);draw();});
+  const panButton=document.querySelector("#pan-button");
+  panButton.addEventListener("click",()=>{state.panEnabled=!state.panEnabled;panButton.setAttribute("aria-pressed",state.panEnabled?"true":"false");canvas.parentElement.classList.toggle("pan-mode",state.panEnabled);});
+  let panDrag=null;
+  canvas.addEventListener("pointerdown",event=>{if(!state.panEnabled||event.button!==0)return;event.preventDefault();canvas.setPointerCapture(event.pointerId);panDrag={id:event.pointerId,x:event.clientX,y:event.clientY,panX:state.panX,panY:state.panY};canvas.parentElement.classList.add("panning");});
+  canvas.addEventListener("pointermove",event=>{if(!panDrag||event.pointerId!==panDrag.id)return;state.panX=panDrag.panX+event.clientX-panDrag.x;state.panY=panDrag.panY+event.clientY-panDrag.y;draw();});
+  const endPan=event=>{if(!panDrag||event.pointerId!==panDrag.id)return;panDrag=null;canvas.parentElement.classList.remove("panning");};
+  canvas.addEventListener("pointerup",endPan);canvas.addEventListener("pointercancel",endPan);canvas.addEventListener("lostpointercapture",endPan);
   canvas.addEventListener("wheel",event=>{event.preventDefault();state.zoom=Math.max(.5,Math.min(3,state.zoom*(event.deltaY<0?1.15:1/1.15)));draw();},{passive:false});
   try{const stored=JSON.parse(localStorage.getItem("rectangularBeamInput")||"null");if(stored){Object.entries(stored).forEach(([name,value])=>{if(fields[name])fields[name].value=value;});}}catch(_){}
   new ResizeObserver(resizeCanvas).observe(canvas);
   resizeCanvas();
 })();
+
 

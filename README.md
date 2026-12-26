@@ -49,3 +49,5 @@ The Bike Sharing Demand detail page renders the full supplied eport-template.md
 The report display includes its six embedded figure exports from the supplied notebook HTML: correlation heatmap, time series, model score charts, and model comparison.
 
 The browser calculator is a separate JavaScript implementation; when beam formulas change, update projects/rectangular-beam/live/app.js too. Its app URL uses a version query so published browser caches fetch the current script.
+
+The Rectangular Beam browser display includes a Pan toggle: turn it on and drag to reposition the drawing and plots.

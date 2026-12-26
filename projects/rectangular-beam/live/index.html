@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Rectangular Beam Properties · Web App</title>
-  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="app.css?v=6">
 </head>
 <body>
   <main class="app-shell">
@@ -27,16 +27,21 @@
         <button type="submit" class="primary">Calculate</button>
         <button type="button" id="reset-button" class="quiet">Reset</button>
         <button type="button" id="save-button" class="quiet save">Save .txt</button>
-        <span class="zoom-controls"><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button></span>
+        <span class="zoom-controls"><button type="button" id="pan-button" aria-label="Toggle pan tool" title="Turn on Pan, then drag the drawing. Use the zoom buttons or mouse wheel to zoom." aria-pressed="false">✋</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button></span>
       </div>
       <p id="message" class="message" role="status" aria-live="polite"></p>
     </form>
     <section class="display-box" aria-label="Live beam drawing and calculated plots"><canvas id="beam-canvas"></canvas></section>
-    <p class="hint">Positive vertical loads point down. Use the zoom buttons or mouse wheel over the drawing.</p>
+    <p class="hint">Positive vertical loads point down.</p>
   </main>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=6"></script>
 <script src="../../../analytics.js" defer></script>
   </body>
 </html>
+
+
+
+
+
 
 

@@ -10,7 +10,7 @@ window.PORTFOLIO_PROJECTS = [
     thumbnail: "projects/rectangular-beam/assets/beam-project-thumbnail.svg",
     languages: ["C++", "Qt 5", "JavaScript", "HTML", "CSS"],
     githubUrl: "https://github.com/MouMike/RectangularBeamPropertiesQt.git",
-    liveUrl: "projects/rectangular-beam/live/index.html?v=2",
+    liveUrl: "projects/rectangular-beam/live/index.html?v=6",
     liveLabel: "Live App",
     liveNote: "Runs in your browser with JavaScript and Canvas. No Qt installation required."
   },
@@ -29,6 +29,10 @@ window.PORTFOLIO_PROJECTS = [
     liveNote: "Rendered HTML export of the project notebook. It displays notebook content in the browser; Python model training requires a Python / AutoGluon environment."
   }
 ];
+
+
+
+
 
 
 
