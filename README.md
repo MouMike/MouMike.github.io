@@ -43,3 +43,7 @@ The site is prepared for GoatCounter, a hosted privacy-aware analytics service. 
 4. Sign in to your GoatCounter dashboard to see page views and traffic sources.
 
 The same tracker is included on the home page, both project pages, and the Rectangular Beam browser app. GoatCounter’s script uses no cookies or persistent visitor IDs; see [GoatCounter features](https://www.goatcounter.com/).
+
+The Bike Sharing Demand detail page renders the full supplied eport-template.md below the notebook preview.
+
+The report display includes its six embedded figure exports from the supplied notebook HTML: correlation heatmap, time series, model score charts, and model comparison.
