@@ -60,9 +60,9 @@
     if(v.support==="f") {
       const mw=-(1.6*udl+1.2*self)*L*L/12,mp1=-1.6*pl*v.pLocation*.001*((v.length-v.pLocation)*.001)**2/L**2,mp2=-1.6*pl*(v.pLocation*.001)**2*(v.length-v.pLocation)*.001/L**2;
       const slope=x<v.pLocation?(mp2-mp1)*x*.001/v.length*.001:(mp2-mp1)*X/L;
-      return mw+mp1+slope+reaction*X-loadMoment-dist;
+      return -mw-mp1-slope-reaction*X+loadMoment+dist;
     }
-    return reaction*X-loadMoment-dist;
+    return -reaction*X+loadMoment+dist;
   }
   function shear(v,x) {
     const self=v.selfWeight*v.depth*.001*v.width*.001,pl=-v.pLoad,udl=-v.wLoad,L=v.length*.001,X=x*.001;
@@ -123,3 +123,4 @@
   new ResizeObserver(resizeCanvas).observe(canvas);
   resizeCanvas();
 })();
+
