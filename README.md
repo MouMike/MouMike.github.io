@@ -47,3 +47,5 @@ The same tracker is included on the home page, both project pages, and the Recta
 The Bike Sharing Demand detail page renders the full supplied eport-template.md below the notebook preview.
 
 The report display includes its six embedded figure exports from the supplied notebook HTML: correlation heatmap, time series, model score charts, and model comparison.
+
+The browser calculator is a separate JavaScript implementation; when beam formulas change, update projects/rectangular-beam/live/app.js too. Its app URL uses a version query so published browser caches fetch the current script.
