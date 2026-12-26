@@ -38,15 +38,15 @@
     label(`Width ${fmt(v.width)} mm`,cx,top+bh+15,palette.ink,9,"center");
     if(!v.depth||!v.width)label("Enter dimensions to scale the section",14,top+105,palette.muted,8);
   }
-  function drawSupport(x,y,support) {
+  function drawSupport(x,y,support,side) {
     ctx.strokeStyle=palette.ink;ctx.lineWidth=1.5;
-    if(support==="f") { line(x,y-18,x,y+15,palette.ink,2); for(let yy=y-16;yy<y+14;yy+=6){line(x-8,yy+4,x,yy,palette.ink,1);line(x,yy,x+8,yy+4,palette.ink,1);} }
+    if(support==="f") { line(x,y-20,x,y+17,palette.ink,2.5); for(let yy=y-17;yy<y+14;yy+=7){line(x,yy,x+side*11,yy-7,palette.ink,1.2);} }
     else { ctx.fillStyle="#d8e2db";ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-10,y+15);ctx.lineTo(x+10,y+15);ctx.closePath();ctx.fill();ctx.stroke();line(x-14,y+16,x+14,y+16,palette.ink,1); }
   }
   function drawBeam(v,top) {
     title(`LONGITUDINAL VIEW · ${v.support==="f"?"FIXED":"SIMPLY SUPPORTED"}`,14,top+15);
     const left=48,right=canvas.clientWidth-42,y=top+84,span=Math.max(1,right-left);line(left,y,right,y,palette.ink,2);
-    drawSupport(left,y,v.support);drawSupport(right,y,v.support);
+    drawSupport(left,y,v.support,-1);drawSupport(right,y,v.support,1);
     const xpos=pos=>left+(v.length>0?Math.max(0,Math.min(v.length,pos))/v.length:.5)*span;
     if(v.wLoad){label(`w = ${fmt(v.wLoad)} kN/m`,left,y-52,palette.blue,8);for(let i=0;i<=8;i++){const x=left+span*i/8;v.wLoad>0?arrow(x,y-40,x,y-20,palette.blue):arrow(x,y-20,x,y-40,palette.blue);}}
     if(v.pLoad){const x=xpos(v.pLocation),fromY=v.pLoad>0?y-48:y-5,toY=v.pLoad>0?y-5:y-48;arrow(x,fromY,x,toY,palette.red);label(`P ${fmt(v.pLoad)} kN @ ${fmt(v.pLocation)} mm`,Math.min(x+8,right-5),v.pLoad>0?y-51:y-51,palette.red,8);}
@@ -130,5 +130,6 @@
   new ResizeObserver(resizeCanvas).observe(canvas);
   resizeCanvas();
 })();
+
 
 
